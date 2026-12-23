@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FA23-BSE-080 | Cloud Computing Assignment 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#eef3f1;color:#1c2b27;font:17px/1.5 system-ui,sans-serif}
+header{background:#12403a;color:#fff;padding:56px 24px 88px}
+header div,main{max-width:760px;margin:auto}
+h1{margin:0;font-size:40px;line-height:1.15}
+.roll{margin:8px 0 0;font-size:20px;color:#b9d8d0}
+main{padding:0 24px 48px;margin-top:-48px}
+section{background:#fff;border:1px solid #d3dfdb;border-radius:12px;padding:24px;margin-bottom:20px}
+h2{margin:0 0 6px;font-size:20px}p{margin:0 0 14px}
+button{border:0;border-radius:8px;background:#17695d;color:#fff;font:600 16px system-ui;padding:11px 20px;cursor:pointer}
+button:hover{background:#0f4d44}
+button:focus-visible,input:focus-visible{outline:3px solid #e0a526;outline-offset:2px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:200px;border:1px solid #81958f;border-radius:8px;padding:10px 12px;font:inherit}
+output{display:block;min-height:26px;margin-top:14px;font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div>
+  <h1 id="heading">Muhammad Umais</h1>
+  <p class="roll" id="roll">Roll number FA23-BSE-080</p>
+</div></header>
+<main>
+  <section>
+    <h2>Pipeline status</h2>
+    <p id="intro">This page was built, tested and deployed by Jenkins.</p>
+    <button id="check" type="button">Check status</button>
+    <output id="status"></output>
+  </section>
+  <section>
+    <h2>Leave a note</h2>
+    <form id="note-form">
+      <input id="note" name="note" aria-label="Your note" placeholder="Type something" maxlength="120" required>
+      <button id="submit" type="submit">Submit</button>
+    </form>
+    <output id="shown"></output>
+  </section>
+</main>
+<script>
+document.getElementById('check').addEventListener('click', () => {
+  document.getElementById('status').textContent = 'All tests passed before this page went live.';
+});
+document.getElementById('note-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  document.getElementById('shown').textContent = 'You wrote: ' + document.getElementById('note').value;
+});
+</script>
+</body>
+</html>

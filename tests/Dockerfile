@@ -1,0 +1,7 @@
+# Test agent: Python, pytest and Selenium with Chromium and its driver
+FROM python:3.12-slim
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends chromium chromium-driver \
+ && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir selenium==4.27.1 pytest==8.3.4
+WORKDIR /work
