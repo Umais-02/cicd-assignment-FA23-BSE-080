@@ -30,7 +30,7 @@ output{display:block;min-height:26px;margin-top:14px;font-weight:600;overflow-wr
 <main>
   <section>
     <h2>Pipeline status</h2>
-    <p id="intro">This page was built, tested and deployed by Jenkins.</p>
+    <p id="intro">Broken version that must not go live.</p>
     <button id="check" type="button">Check status</button>
     <output id="status"></output>
   </section>
@@ -45,7 +45,7 @@ output{display:block;min-height:26px;margin-top:14px;font-weight:600;overflow-wr
 </main>
 <script>
 document.getElementById('check').addEventListener('click', () => {
-  document.getElementById('status').textContent = 'All tests passed before this page went live.';
+  document.getElementById('status').textContent = 'Something is wrong.';
 });
 document.getElementById('note-form').addEventListener('submit', (event) => {
   event.preventDefault();
